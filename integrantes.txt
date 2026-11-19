@@ -1,0 +1,16 @@
+Global Solution 2026/2 - CitizenTech
+FIAP - Engenharia de Software - 1º ano - Turma 1ESOR
+
+Grupo: CoreForge
+Projeto: AquaAlert - o alerta que chega antes da água
+
+Integrantes:
+Daniel Amaral - RM574751
+Lorenzo Ribeiro Almeida - RM574999
+Rafaela Bello Amicucci - RM575136
+Rodrigo Guimarães Oliveira - RM574300
+Tommaso Valverde Carvalho - RM574922
+
+Vídeo pitch: https://www.youtube.com/watch?v=-1qhXfkg5fI
+Site publicado: https://truebrick.github.io/aquaalert/
+Repositório: https://github.com/TrueBrick/aquaalert

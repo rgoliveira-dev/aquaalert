@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testar o app · AquaAlert</title>
+<meta name="description" content="Simulador do app AquaAlert: cadastro, alerta, caminho até o abrigo, pedido de ajuda e reporte em 3 toques.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html" aria-current="page">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Testar o app</p>
+    <h1>Experimente o AquaAlert como se fosse o seu celular</h1>
+    <p class="introducao">Este simulador mostra o app funcionando. Faça o cadastro ou entre como a Dona Lúcia, depois use o controle ao lado para fazer chover em Rio Sereno e veja o alerta chegar.</p>
+  </div>
+</section>
+
+<section class="secao" aria-label="Simulador do app">
+  <div class="container layout-app">
+    <div class="area-celular">
+      <div class="celular" id="celular">
+        <div class="celular-topo" aria-hidden="true">
+          <span id="hora-celular">9:41</span>
+          <span>4G</span>
+        </div>
+
+        <div class="notificacao escondido" id="notificacao">
+          <button type="button" id="abrir-notificacao">
+            <img src="img/logo.svg" alt="" width="32" height="32">
+            <span>
+              <strong id="notificacao-titulo">AquaAlert</strong>
+              <span id="notificacao-texto"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="tela-celular" id="tela-celular">
+
+          <section class="tela-app tela-boas-vindas" id="tela-boas-vindas" aria-labelledby="titulo-boas-vindas">
+            <img src="img/logo.svg" alt="" width="88" height="88">
+            <h2 id="titulo-boas-vindas" tabindex="-1">AquaAlert</h2>
+            <p>O alerta que chega antes da água.</p>
+            <ul class="lista-beneficios">
+              <li>Aviso com o que fazer agora</li>
+              <li>Caminho até o abrigo mais perto</li>
+              <li>Ajuda de vizinhos voluntários</li>
+              <li>No dia a dia, aviso de bueiro entupido, árvore caída e buraco na rua</li>
+            </ul>
+            <button type="button" class="botao" data-ir="tela-cadastro">Criar meu cadastro</button>
+            <p class="ajuda">Leva menos de 1 minuto.</p>
+          </section>
+
+          <section class="tela-app escondido" id="tela-cadastro" aria-labelledby="titulo-cadastro">
+            <div class="topo-app">
+              <button type="button" class="voltar-app" id="cadastro-voltar" aria-label="Voltar">&lsaquo;</button>
+              <h2 id="titulo-cadastro" tabindex="-1">Cadastro</h2>
+              <span id="passo-atual">1 de 3</span>
+            </div>
+            <progress id="progresso-cadastro" max="3" value="1">Passo 1 de 3</progress>
+
+            <form id="form-cadastro" novalidate>
+              <div class="passo-cadastro" id="passo-1">
+                <p class="pergunta-app">Onde você mora?</p>
+                <div class="campo">
+                  <label for="cad-bairro">Seu bairro <span class="obrigatorio">*</span></label>
+                  <select id="cad-bairro" name="bairro" aria-describedby="erro-cad-bairro">
+                    <option value="">Escolha o bairro</option>
+                  </select>
+                  <p class="erro" id="erro-cad-bairro"></p>
+                </div>
+                <p class="ajuda">Os alertas e os abrigos indicados são do seu bairro.</p>
+              </div>
+
+              <div class="passo-cadastro escondido" id="passo-2">
+                <fieldset id="cad-ajuda" aria-describedby="erro-cad-ajuda">
+                  <legend class="pergunta-app">Você precisa de ajuda para sair de casa? <span class="obrigatorio">*</span></legend>
+                  <div class="opcoes-linha">
+                    <label class="opcao-tipo"><input type="radio" name="ajuda" value="sim"> <span>Sim</span></label>
+                    <label class="opcao-tipo"><input type="radio" name="ajuda" value="nao"> <span>Não</span></label>
+                  </div>
+                  <p class="erro" id="erro-cad-ajuda"></p>
+                </fieldset>
+
+                <fieldset id="cad-necessidades" class="escondido" aria-describedby="erro-cad-necessidades">
+                  <legend>O que pode dificultar a saída? <span class="obrigatorio">*</span></legend>
+                  <div class="lista-marcar">
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="andador"> <span>Uso andador ou bengala</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="cadeira"> <span>Uso cadeira de rodas</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="acamado"> <span>Cuido de alguém acamado</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="visao"> <span>Baixa visão ou cegueira</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="surdez"> <span>Surdez</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="necessidade[]" value="criancas"> <span>Gestante ou crianças pequenas</span></label>
+                  </div>
+                  <p class="erro" id="erro-cad-necessidades"></p>
+                </fieldset>
+
+                <fieldset id="cad-compartilhar" class="escondido" aria-describedby="erro-cad-compartilhar">
+                  <legend>Quem pode saber que você precisa de ajuda? <span class="obrigatorio">*</span></legend>
+                  <div class="lista-marcar">
+                    <label class="caixa-check"><input type="radio" name="compartilhar" value="todos"> <span>A Defesa Civil e um voluntário do meu bairro</span></label>
+                    <label class="caixa-check"><input type="radio" name="compartilhar" value="defesa"> <span>Só a Defesa Civil</span></label>
+                  </div>
+                  <p class="erro" id="erro-cad-compartilhar"></p>
+                </fieldset>
+
+                <div class="campo">
+                  <label for="cad-contato">Telefone de um familiar</label>
+                  <input type="tel" id="cad-contato" name="contato" inputmode="numeric" autocomplete="off" aria-describedby="ajuda-cad-contato erro-cad-contato">
+                  <p class="ajuda" id="ajuda-cad-contato">Opcional. Avisamos essa pessoa quando você confirmar que está seguro ou pedir ajuda.</p>
+                  <p class="erro" id="erro-cad-contato"></p>
+                </div>
+              </div>
+
+              <div class="passo-cadastro escondido" id="passo-3">
+                <p class="pergunta-app">Como falamos com você?</p>
+                <div class="campo">
+                  <label for="cad-nome">Nome <span class="obrigatorio">*</span></label>
+                  <input type="text" id="cad-nome" name="nome" maxlength="60" autocomplete="name" aria-describedby="erro-cad-nome">
+                  <p class="erro" id="erro-cad-nome"></p>
+                </div>
+                <div class="campo">
+                  <label for="cad-celular">Celular <span class="obrigatorio">*</span></label>
+                  <input type="tel" id="cad-celular" name="celular" inputmode="numeric" autocomplete="tel" aria-describedby="erro-cad-celular">
+                  <p class="erro" id="erro-cad-celular"></p>
+                </div>
+                <fieldset id="cad-canais" aria-describedby="erro-cad-canais">
+                  <legend>Receber alertas por <span class="obrigatorio">*</span></legend>
+                  <div class="lista-marcar colunas-2">
+                    <label class="caixa-check"><input type="checkbox" name="canal[]" value="App" checked> <span>App</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="canal[]" value="SMS"> <span>SMS</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="canal[]" value="WhatsApp"> <span>WhatsApp</span></label>
+                    <label class="caixa-check"><input type="checkbox" name="canal[]" value="Ligação"> <span>Ligação</span></label>
+                  </div>
+                  <p class="erro" id="erro-cad-canais"></p>
+                </fieldset>
+                <div class="campo">
+                  <label class="caixa-check">
+                    <input type="checkbox" id="cad-consentimento" name="consentimento" aria-describedby="erro-cad-consentimento">
+                    <span>Autorizo a Defesa Civil e os voluntários do meu bairro a verem meus dados só em situação de risco. <span class="obrigatorio">*</span></span>
+                  </label>
+                  <p class="erro" id="erro-cad-consentimento"></p>
+                </div>
+              </div>
+
+              <button type="submit" class="botao botao-largo" id="cadastro-continuar">Continuar</button>
+              <p class="mensagem" id="mensagem-cadastro" role="status"></p>
+            </form>
+          </section>
+
+          <section class="tela-app escondido" id="tela-inicio" aria-labelledby="titulo-inicio">
+            <p class="saudacao">Olá, <strong id="nome-usuario">morador</strong></p>
+            <h2 id="titulo-inicio" tabindex="-1">Seu bairro agora</h2>
+            <div class="nivel-app nivel-app-normal" id="nivel-app">
+              <p class="rotulo" id="bairro-usuario">Bairro</p>
+              <p class="nivel-app-nome" id="nivel-app-nome">Normal</p>
+              <p id="nivel-app-resumo">Sem risco no momento.</p>
+              <p class="detalhe" id="previsao-app">Chuva prevista: 0 mm nas próximas 24 h</p>
+              <button type="button" class="botao botao-claro botao-pequeno escondido" id="ver-alerta">Ver o que fazer</button>
+            </div>
+            <div class="atalhos-app">
+              <button type="button" data-ir="tela-reportar"><img src="img/icones/aviso.svg" alt=""> <span>Reportar risco</span></button>
+              <button type="button" data-ir="tela-preparar"><img src="img/icones/mochila.svg" alt=""> <span>Preparar a família <small id="atalho-mochila">0 de 8</small></span></button>
+              <button type="button" data-ir="tela-rota"><img src="img/icones/rota.svg" alt=""> <span>Caminho até o abrigo</span></button>
+              <button type="button" data-ir="tela-abrigos"><img src="img/icones/abrigo.svg" alt=""> <span>Abrigos perto</span></button>
+            </div>
+            <h3 class="titulo-app">Perto de você</h3>
+            <ul class="lista-app" id="perto-app"></ul>
+          </section>
+
+          <section class="tela-app tela-alerta escondido" id="tela-alerta" aria-labelledby="alerta-nivel">
+            <p class="rotulo-alerta">Defesa Civil · AquaAlert</p>
+            <h2 id="alerta-nivel" tabindex="-1">Emergência</h2>
+            <p class="alerta-bairro" id="alerta-bairro">Bairro</p>
+            <p class="alerta-instrucao" id="alerta-instrucao"></p>
+            <div class="botoes-alerta">
+              <button type="button" class="botao-grande botao-grande-seguro" id="app-seguro"><img src="img/icones/seguro.svg" alt=""> Estou seguro</button>
+              <button type="button" class="botao-grande botao-grande-ajuda" id="app-ajuda"><img src="img/icones/ajuda.svg" alt=""> Preciso de ajuda</button>
+              <button type="button" class="botao-grande" data-ir="tela-rota"><img src="img/icones/rota.svg" alt=""> Caminho até o abrigo</button>
+            </div>
+            <button type="button" class="botao-ouvir" id="app-ouvir"><img src="img/icones/som.svg" alt=""> Ouvir o alerta</button>
+            <p class="resposta-app" id="alerta-resposta" role="status"></p>
+            <button type="button" class="link-app" data-ir="tela-inicio">Voltar ao início</button>
+          </section>
+
+          <section class="tela-app escondido" id="tela-rota" aria-labelledby="titulo-rota">
+            <div class="topo-app">
+              <button type="button" class="voltar-app" data-ir="tela-inicio" aria-label="Voltar ao início">&lsaquo;</button>
+              <h2 id="titulo-rota" tabindex="-1">Caminho até o abrigo</h2>
+            </div>
+            <div class="mapa mapa-pequeno" id="mapa-rota" aria-hidden="true"></div>
+            <ul class="legenda-mapa legenda-app">
+              <li><span class="amostra amostra-voce"></span> Você</li>
+              <li><span class="amostra amostra-rota"></span> Caminho</li>
+              <li><span class="amostra amostra-rio"></span> Rio</li>
+            </ul>
+            <div id="info-rota" class="info-rota" aria-live="polite"></div>
+          </section>
+
+          <section class="tela-app escondido" id="tela-reportar" aria-labelledby="titulo-reportar-app">
+            <div class="topo-app">
+              <button type="button" class="voltar-app" data-ir="tela-inicio" aria-label="Voltar ao início">&lsaquo;</button>
+              <h2 id="titulo-reportar-app" tabindex="-1">Reportar</h2>
+              <span id="toques-reporte">Toque 1 de 3</span>
+            </div>
+            <div id="reporte-app-tipos">
+              <p class="pergunta-app">O que você está vendo?</p>
+              <div class="grade-tipos-app" id="grade-tipos-app"></div>
+            </div>
+            <div id="reporte-app-local" class="escondido">
+              <p class="pergunta-app" id="pergunta-local-app">Onde?</p>
+              <p class="ajuda">Já marcamos onde você está. Toque em outra quadra se o problema for em outro lugar.</p>
+              <div class="mapa mapa-pequeno" id="mapa-reporte-app" role="group" aria-label="Mapa para marcar o local do problema"></div>
+              <button type="button" class="botao botao-alerta botao-largo" id="reporte-app-enviar">Enviar reporte</button>
+            </div>
+            <div id="reporte-app-ok" class="escondido sucesso-app" role="status">
+              <img src="img/icones/confirma.svg" alt="" width="56" height="56">
+              <p id="texto-reporte-ok"></p>
+              <button type="button" class="botao botao-largo" data-ir="tela-inicio">Voltar ao início</button>
+            </div>
+          </section>
+
+          <section class="tela-app escondido" id="tela-preparar" aria-labelledby="titulo-preparar">
+            <div class="topo-app">
+              <button type="button" class="voltar-app" data-ir="tela-inicio" aria-label="Voltar ao início">&lsaquo;</button>
+              <h2 id="titulo-preparar" tabindex="-1">Preparar a família</h2>
+            </div>
+            <h3 class="titulo-app">Mochila de emergência</h3>
+            <progress id="progresso-mochila" max="8" value="0">0 de 8</progress>
+            <p class="detalhe" id="texto-mochila" aria-live="polite">0 de 8 itens prontos</p>
+            <div class="lista-marcar" id="lista-mochila"></div>
+            <h3 class="titulo-app">Plano da família</h3>
+            <div class="campo">
+              <label for="plano-encontro">Se a família se separar, a gente se encontra em</label>
+              <select id="plano-encontro"></select>
+            </div>
+            <button type="button" class="botao botao-largo" id="enviar-plano">Enviar o plano para a família</button>
+            <p class="mensagem" id="mensagem-plano" role="status"></p>
+          </section>
+
+          <section class="tela-app escondido" id="tela-abrigos" aria-labelledby="titulo-abrigos-app">
+            <div class="topo-app">
+              <button type="button" class="voltar-app" data-ir="tela-inicio" aria-label="Voltar ao início">&lsaquo;</button>
+              <h2 id="titulo-abrigos-app" tabindex="-1">Abrigos perto</h2>
+            </div>
+            <p class="ajuda" id="ajuda-abrigos-app">Distância a pé, sem atravessar o rio.</p>
+            <ul class="lista-app" id="lista-abrigos-app"></ul>
+          </section>
+        </div>
+
+        <nav class="barra-app escondido" id="barra-app" aria-label="Menu do app">
+          <button type="button" data-ir="tela-inicio">Início</button>
+          <button type="button" data-ir="tela-reportar">Reportar</button>
+          <button type="button" data-ir="tela-preparar">Preparar</button>
+          <button type="button" data-ir="tela-abrigos">Abrigos</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="controles-demo">
+      <div class="cartao">
+        <h2>Controle da demonstração</h2>
+        <p>Aqui você faz o papel do tempo e da Defesa Civil. O celular ao lado mostra o que o morador vê.</p>
+        <div class="grupo-botoes">
+          <button type="button" class="botao" id="entrar-lucia">Entrar como Dona Lúcia</button>
+          <button type="button" class="botao botao-contorno" id="recomecar">Recomeçar do zero</button>
+        </div>
+        <p class="ajuda">Dona Lúcia tem 72 anos, usa andador e mora no Beira-Rio, perto do rio.</p>
+
+        <fieldset class="botoes-chuva">
+          <legend>Fazer chover em Rio Sereno</legend>
+          <button type="button" data-chuva="0" aria-pressed="true">Céu limpo<small>0 mm</small></button>
+          <button type="button" data-chuva="30" aria-pressed="false">Chuva moderada<small>30 mm</small></button>
+          <button type="button" data-chuva="60" aria-pressed="false">Chuva forte<small>60 mm</small></button>
+          <button type="button" data-chuva="100" aria-pressed="false">Temporal<small>100 mm</small></button>
+        </fieldset>
+        <p class="mensagem" id="status-demo" role="status"></p>
+      </div>
+
+      <div class="cartao">
+        <h2>Como testar</h2>
+        <ol class="roteiro">
+          <li>Clique em <strong>Entrar como Dona Lúcia</strong> ou faça o seu cadastro no celular.</li>
+          <li>Clique em <strong>Temporal</strong> e veja a notificação chegar no topo do celular.</li>
+          <li>Toque na notificação e depois em <strong>Ouvir o alerta</strong>.</li>
+          <li>Toque em <strong>Preciso de ajuda</strong> e veja o voluntário mais perto ser avisado.</li>
+          <li>Abra <strong>Caminho até o abrigo</strong>: o caminho não atravessa o rio e evita os pontos de perigo reportados.</li>
+          <li>Depois, abra o <a href="painel.html">Painel da Defesa Civil</a> para ver o mesmo alerta do lado de quem envia.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-canais">
+  <div class="container">
+    <p class="etiqueta">Como o alerta chega</p>
+    <h2 id="titulo-canais">Um alerta que diz o que fazer, por vários caminhos</h2>
+    <p class="introducao">Exemplo para um temporal de 100 mm. Sem internet, o SMS chega. Para quem não lê bem, a ligação lê o alerta em voz alta.</p>
+
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>Alerta genérico, como costuma ser hoje</h3>
+        <p class="bolha bolha-sms">Alerta: risco de chuvas intensas na região. Evite áreas de risco e procure um local seguro.</p>
+        <p class="fonte">Exemplo criado pelo grupo. Avisa, mas não diz para onde ir nem pergunta se a pessoa está bem.</p>
+      </article>
+      <article class="cartao cartao-destaque">
+        <h3>Alerta do AquaAlert</h3>
+        <p class="bolha bolha-app" id="msg-app"></p>
+        <p class="fonte">Diz o bairro, o abrigo, a distância e já oferece ajuda.</p>
+      </article>
+    </div>
+
+    <div class="grade grade-3 canais-alerta">
+      <article class="cartao">
+        <h3>SMS</h3>
+        <p class="bolha bolha-sms" id="msg-sms"></p>
+      </article>
+      <article class="cartao">
+        <h3>WhatsApp</h3>
+        <p class="bolha bolha-whats" id="msg-whats"></p>
+      </article>
+      <article class="cartao">
+        <h3>Ligação automática</h3>
+        <p>Para quem não lê ou não enxerga bem. O telefone toca e uma voz lê o alerta.</p>
+        <button type="button" class="botao botao-contorno" id="ouvir-ligacao"><img src="img/icones/som.svg" alt="" width="22" height="22"> Ouvir a ligação</button>
+        <p class="ajuda" id="aviso-voz" role="status"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impacto · AquaAlert</title>
+<meta name="description" content="Indicadores, painel da cidade, modelo de crescimento e ODS do AquaAlert.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html" aria-current="page">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Impacto</p>
+    <h1>Como vamos saber se o AquaAlert protege vidas</h1>
+    <p class="introducao">Impacto é comparar o antes e o depois. A pergunta que guia o projeto é uma só: quem precisa de ajuda está conseguindo sair de casa a tempo?</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-painel">
+  <div class="container">
+    <p class="etiqueta">Painel da cidade</p>
+    <h2 id="titulo-painel">Rio Sereno agora</h2>
+    <p class="introducao">Números calculados a partir das listas de bairros, abrigos e reportes do protótipo. São dados simulados.</p>
+    <ul class="indicadores">
+      <li class="cartao"><span class="numero" id="kpi-populacao">0</span> moradores monitorados</li>
+      <li class="cartao"><span class="numero" id="kpi-precisam">0</span> precisam de ajuda para sair de casa</li>
+      <li class="cartao"><span class="numero" id="kpi-voluntarios">0</span> vizinhos voluntários cadastrados</li>
+      <li class="cartao"><span class="numero" id="kpi-cobertura">0%</span> de quem precisa já tem um voluntário por perto</li>
+      <li class="cartao"><span class="numero" id="kpi-abrigos">0</span> abrigos acessíveis fora de área de risco</li>
+      <li class="cartao"><span class="numero" id="kpi-reportes">0</span> reportes confirmados por 3 vizinhos ou mais</li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-cobertura">
+  <div class="container">
+    <h2 id="titulo-cobertura">Onde faltam voluntários</h2>
+    <p class="introducao">Cada voluntário consegue acompanhar até 2 pessoas até o abrigo. A tabela mostra em quais bairros a rede de apoio ainda não cobre todo mundo.</p>
+    <div class="tabela-rolagem">
+      <table>
+        <caption>Cobertura da rede de apoio por bairro</caption>
+        <thead>
+          <tr>
+            <th scope="col">Bairro</th>
+            <th scope="col">Precisam de ajuda</th>
+            <th scope="col">Voluntários</th>
+            <th scope="col">Cobertura</th>
+            <th scope="col">Situação</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-cobertura"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-indicadores">
+  <div class="container">
+    <p class="etiqueta">Indicadores</p>
+    <h2 id="titulo-indicadores">O que vamos medir com o sistema em uso</h2>
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>Ninguém sem ajuda</h3>
+        <p>Das pessoas que precisam de ajuda para sair de casa, quantas já têm um voluntário ligado a elas.</p>
+        <p class="fonte">Como medir: cadastro do próprio AquaAlert. Meta: 100% nos bairros de risco alto.</p>
+      </article>
+      <article class="cartao">
+        <h3>Tempo até o abrigo</h3>
+        <p>Quanto tempo passa entre o alerta e a chegada da pessoa a um lugar seguro.</p>
+        <p class="fonte">Como medir: registro de chegada no abrigo. Meta: cair pela metade no primeiro ano.</p>
+      </article>
+      <article class="cartao">
+        <h3>Alertas confirmados</h3>
+        <p>Quantos moradores responderam "Estou seguro" ou "Preciso de ajuda" depois do aviso.</p>
+        <p class="fonte">Como medir: respostas no app. Meta: 8 em cada 10 respostas em até 30 minutos.</p>
+      </article>
+      <article class="cartao">
+        <h3>Famílias preparadas</h3>
+        <p>Quantas famílias já sabem para onde ir antes da chuva chegar.</p>
+        <p class="fonte">Como medir: planos de emergência preenchidos. Meta: crescer a cada mês nos bairros de risco.</p>
+      </article>
+    </div>
+    <p class="fonte">As metas são propostas do grupo para quando o produto estiver em uso de verdade.</p>
+  </div>
+</section>
+
+<section class="secao secao-escura" aria-labelledby="titulo-falha">
+  <div class="container">
+    <p class="etiqueta">Visão de futuro</p>
+    <h2 id="titulo-falha">Um alerta que não depende de um único caminho</h2>
+    <p class="introducao">O maior problema de um alerta é não chegar, ou chegar tarde. Por isso o AquaAlert foi pensado para ter vários caminhos ao mesmo tempo e para conferir quem recebeu.</p>
+    <div class="grade grade-2">
+      <article class="cartao-escuro">
+        <h3>1. Detecta mais cedo</h3>
+        <p>Previsão do tempo, nível dos rios e reportes dos moradores juntos. No futuro, sensores de nível de baixo custo nos pontos mais críticos dos rios.</p>
+      </article>
+      <article class="cartao-escuro">
+        <h3>2. Avisa por vários canais</h3>
+        <p>Se um canal falhar, os outros chegam.</p>
+        <ul class="canais">
+          <li>App</li>
+          <li>SMS</li>
+          <li>WhatsApp</li>
+          <li>Ligação</li>
+          <li>Vizinho voluntário</li>
+        </ul>
+      </article>
+      <article class="cartao-escuro">
+        <h3>3. Confere quem recebeu</h3>
+        <p>Cada pessoa responde "Estou seguro" ou "Preciso de ajuda". Assim a Defesa Civil sabe onde ainda há gente em risco.</p>
+      </article>
+      <article class="cartao-escuro">
+        <h3>4. Ninguém fica sem resposta</h3>
+        <p>Quem não responde em poucos minutos recebe uma ligação ou a visita de um voluntário do bairro.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-modelo">
+  <div class="container">
+    <p class="etiqueta">Como cresce</p>
+    <h2 id="titulo-modelo">Gratuito para o cidadão, ferramenta para o poder público</h2>
+    <div class="grade grade-3">
+      <article class="cartao">
+        <img src="img/icones/conecta.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Moradores</h3>
+        <p>Usam de graça: recebem alertas, reportam riscos, pedem ajuda e se cadastram como voluntários.</p>
+      </article>
+      <article class="cartao">
+        <img src="img/icones/predio.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Prefeituras e Defesa Civil</h3>
+        <p>Contratam o painel de gestão: mapa de reportes, quem precisa de ajuda em cada bairro, situação dos abrigos e envio de alertas.</p>
+        <p><a href="painel.html">Ver como funciona o painel</a></p>
+      </article>
+      <article class="cartao">
+        <img src="img/icones/globo.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Qualquer cidade</h3>
+        <p>O mesmo modelo serve para qualquer cidade com áreas de risco, no Brasil ou em outros países, trocando só o mapa e os dados locais.</p>
+      </article>
+      <article class="cartao">
+        <img src="img/icones/aviso.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Usado o ano todo</h3>
+        <p>Bueiros, árvores e muros também são reportados. O app fica no celular das pessoas o ano inteiro, e a prefeitura ganha um mapa de manutenção da cidade.</p>
+      </article>
+      <article class="cartao">
+        <img src="img/icones/confirma.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Primeiro cliente</h3>
+        <p>Um piloto com uma prefeitura pelo Contrato Público para Solução Inovadora (CPSI), do Marco Legal das Startups. Nesse contrato o poder público testa a solução antes de comprar.</p>
+      </article>
+      <article class="cartao">
+        <img src="img/icones/previsao.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Soma com o que já existe</h3>
+        <p>O AquaAlert não substitui o Defesa Civil Alerta nem o SMS 40199. Ele usa os dados públicos de chuva e risco e cuida da parte que falta: orientar e confirmar quem está bem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-riscos">
+  <div class="container">
+    <p class="etiqueta">Riscos</p>
+    <h2 id="titulo-riscos">O que pode dar errado e como tratamos</h2>
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>Reporte falso ou exagerado</h3>
+        <p>O reporte só pesa no nível depois de 3 confirmações de vizinhos ou da verificação da Defesa Civil. Um reporte descartado sai da conta.</p>
+      </article>
+      <article class="cartao">
+        <h3>Dados sensíveis (LGPD)</h3>
+        <p>Saber que alguém tem deficiência é dado sensível. O cadastro pede consentimento, e esses dados só aparecem para a Defesa Civil e o voluntário do bairro em situação de risco.</p>
+      </article>
+      <article class="cartao">
+        <h3>Ninguém instalar o app</h3>
+        <p>Por isso o uso no dia a dia, o SMS e a ligação para quem não tem app, e a parceria com escolas, igrejas e associações de bairro.</p>
+      </article>
+      <article class="cartao">
+        <h3>Alerta errado</h3>
+        <p>O sistema sugere o nível, mas quem envia o alerta é a equipe da Defesa Civil, pelo painel. A decisão continua com quem tem autoridade para isso.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-ods">
+  <div class="container">
+    <p class="etiqueta">ONU</p>
+    <h2 id="titulo-ods">Objetivos de Desenvolvimento Sustentável</h2>
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>ODS 11 · Cidades e comunidades sustentáveis</h3>
+        <p>Meta 11.5: reduzir as mortes e o número de pessoas afetadas por desastres, com atenção aos mais vulneráveis.</p>
+      </article>
+      <article class="cartao">
+        <h3>ODS 13 · Ação contra a mudança do clima</h3>
+        <p>Meta 13.1: aumentar a resiliência e a capacidade de adaptação a riscos ligados ao clima.</p>
+      </article>
+      <article class="cartao">
+        <h3>ODS 10 · Redução das desigualdades</h3>
+        <p>Meta 10.2: incluir todas as pessoas, independentemente de idade ou deficiência.</p>
+      </article>
+      <article class="cartao">
+        <h3>ODS 3 · Saúde e bem-estar</h3>
+        <p>Meta 3.d: reforçar a capacidade de alerta precoce e de gestão de riscos à saúde.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-ouvir">
+  <div class="container">
+    <p class="etiqueta">Validação</p>
+    <h2 id="titulo-ouvir">O que ouvimos de quem vive o problema</h2>
+    <p class="introducao">Entre 17 e 19/11/2026, 8 pessoas de 6 cidades responderam a nossa pesquisa no Google Forms: Fernandópolis, Uberlândia, Estrela D'Oeste, Meridiano, São Carlos e São Paulo. 3 moram perto de rio ou córrego e 2 famílias já tiveram que sair de casa por causa da água.</p>
+
+    <ul class="grade grade-3 lista-resultados">
+      <li class="cartao"><span class="numero">8 de 8</span> já receberam alerta da Defesa Civil no celular, mas deram nota média de <strong>2,4 de 5</strong> para o quanto ele ajudou a saber o que fazer.</li>
+      <li class="cartao"><span class="numero">7 de 8</span> não saberiam com certeza para onde ir se tivessem que sair de casa agora.</li>
+      <li class="cartao"><span class="numero">4 de 8</span> não fazem nada quando chega um aviso de chuva forte.</li>
+      <li class="cartao"><span class="numero">5 de 8</span> marcaram como "muito importante" o alerta que diz para qual abrigo ir e a distância. Foi a função mais votada.</li>
+      <li class="cartao"><span class="numero">7 de 8</span> topariam ser voluntários: 4 disseram sim e 3 disseram talvez.</li>
+      <li class="cartao"><span class="numero">8 de 8</span> aceitariam que a Defesa Civil soubesse que precisam de ajuda. 2 preferem que só ela saiba, sem o voluntário.</li>
+    </ul>
+
+    <h3 class="subtitulo-validacao">Nas palavras de quem respondeu</h3>
+    <div id="relatos" class="relatos" aria-live="polite"></div>
+
+    <div class="grade grade-2 mudancas">
+      <article class="cartao">
+        <h3>O que mudou por causa da pesquisa</h3>
+        <ul class="lista-check">
+          <li><strong>O abrigo continua no centro do alerta.</strong> Foi a função mais votada, e 7 de 8 pessoas não sabem para onde ir.</li>
+          <li><strong>Nova escolha no cadastro:</strong> quem precisa de ajuda decide se a Defesa Civil e um voluntário podem saber, ou só a Defesa Civil. Nesse segundo caso, o pedido de ajuda vai direto para a equipe.</li>
+          <li><strong>Uso no dia a dia em destaque.</strong> Os 3 "talvez" para instalar vieram de quem mora onde não alaga. Por isso a tela de boas-vindas do app agora mostra que ele também serve para avisar bueiro entupido, árvore caída e buraco.</li>
+        </ul>
+      </article>
+      <article class="cartao">
+        <h3>Limites da pesquisa</h3>
+        <p>8 respostas é pouco, e a maioria é jovem: 5 de 8 têm entre 18 e 29 anos, e ninguém tinha mais de 60. Isso explica por que ninguém escolheu a ligação de voz.</p>
+        <p>Próximo passo: ouvir idosos, pessoas com deficiência e cuidadores, que são o público da Dona Lúcia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/impacto.js"></script>
+</body>
+</html>

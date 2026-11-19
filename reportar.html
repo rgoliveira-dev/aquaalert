@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportar risco · AquaAlert</title>
+<meta name="description" content="Reporte em 3 passos: rios acima do nível, alagamentos, deslizamentos e pessoas que precisam de ajuda.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html" aria-current="page">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Reportar risco</p>
+    <h1>Viu algum perigo? Avise em 3 passos</h1>
+    <p class="introducao">Como no Waze, quem está na rua vê primeiro. Escolha o que viu, marque onde é e envie. Os detalhes são opcionais, porque numa emergência cada segundo conta.</p>
+  </div>
+</section>
+
+<section class="secao" aria-label="Enviar um reporte">
+  <div class="container">
+    <form id="form-reporte" class="grade layout-reporte" novalidate>
+      <div class="cartao passo-tipo">
+        <fieldset id="grupo-tipo" aria-describedby="erro-grupo-tipo">
+          <legend class="titulo-passo"><span class="numero-passo">1</span> O que você viu? <span class="obrigatorio">*</span></legend>
+          <div class="opcoes-tipo" id="opcoes-tipo"></div>
+          <p class="erro" id="erro-grupo-tipo"></p>
+        </fieldset>
+      </div>
+
+      <div class="cartao passo-local">
+        <h2 class="titulo-passo"><span class="numero-passo">2</span> Onde é?</h2>
+        <p class="ajuda" id="ajuda-mapa">Clique na quadra onde está o problema. Pelo teclado, use Tab para entrar no mapa e as setas para andar entre as quadras.</p>
+        <div class="mapa" id="mapa-reporte" role="group" aria-label="Mapa da cidade de Rio Sereno" aria-describedby="ajuda-mapa"></div>
+        <ul class="legenda-mapa">
+          <li><span class="amostra risco-3"></span> Risco alto</li>
+          <li><span class="amostra risco-2"></span> Risco médio</li>
+          <li><span class="amostra risco-1"></span> Risco baixo</li>
+          <li><span class="amostra amostra-rio"></span> Rio</li>
+          <li><span class="amostra amostra-selecionada"></span> Local marcado</li>
+        </ul>
+        <p class="local-escolhido" id="local-escolhido" aria-live="polite">Nenhum local marcado ainda.</p>
+
+        <div class="campo">
+          <label for="bairro">Bairro <span class="obrigatorio">*</span></label>
+          <select id="bairro" name="bairro" aria-describedby="erro-bairro">
+            <option value="">Escolha o bairro</option>
+          </select>
+          <p class="erro" id="erro-bairro"></p>
+        </div>
+
+        <div class="campo">
+          <label for="referencia">Rua ou ponto de referência</label>
+          <input type="text" id="referencia" name="referencia" maxlength="120" autocomplete="address-line1" aria-describedby="ajuda-referencia erro-referencia">
+          <p class="ajuda" id="ajuda-referencia">Opcional. Exemplo: Rua do Porto, perto da ponte.</p>
+          <p class="erro" id="erro-referencia"></p>
+          <button type="button" class="botao botao-contorno botao-pequeno" id="ver-google-maps">Conferir no Google Maps</button>
+          <div class="mapa-real escondido" id="caixa-google-maps">
+            <iframe id="iframe-google-maps" title="Endereço informado no Google Maps" loading="lazy"></iframe>
+            <p class="ajuda">No protótipo, o mapa acima é de uma cidade simulada. Na versão final, o ponto vai direto para o mapa real. <a id="link-google-maps" href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao passo-detalhes">
+        <h2 class="titulo-passo"><span class="numero-passo">3</span> Quer contar mais? <small>(opcional)</small></h2>
+
+        <div class="campo">
+          <label class="caixa-check caixa-urgente">
+            <input type="checkbox" id="urgente" name="urgente">
+            <span>Tem gente em perigo agora</span>
+          </label>
+        </div>
+
+        <div class="campo">
+          <div class="linha-contador">
+            <label for="descricao">O que você está vendo?</label>
+            <span class="contador" id="contador-descricao" aria-live="polite">0/300</span>
+          </div>
+          <textarea id="descricao" name="descricao" rows="3" maxlength="300" aria-describedby="erro-descricao"></textarea>
+          <p class="erro" id="erro-descricao"></p>
+        </div>
+
+        <div class="campo">
+          <label for="foto">Foto do local</label>
+          <input type="file" id="foto" name="foto" accept="image/*" aria-describedby="ajuda-foto erro-foto">
+          <p class="ajuda" id="ajuda-foto">Uma foto ajuda a Defesa Civil a verificar mais rápido. Até 5 MB.</p>
+          <p class="erro" id="erro-foto"></p>
+          <img id="previa-foto" class="previa-foto escondido" src="img/icones/confirma.svg" alt="Prévia da foto escolhida">
+        </div>
+
+        <button type="submit" class="botao botao-alerta botao-largo">Enviar reporte</button>
+        <p class="ajuda">Seu nome não aparece para os vizinhos.</p>
+        <p id="mensagem-formulario" class="mensagem" role="status" tabindex="-1"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-recentes">
+  <div class="container">
+    <div class="filtro">
+      <h2 id="titulo-recentes">Reportes recentes</h2>
+      <div>
+        <label for="filtro-tipo">Mostrar</label>
+        <select id="filtro-tipo">
+          <option value="todos">Todos os tipos</option>
+        </select>
+      </div>
+    </div>
+    <p class="introducao">Se o problema ainda estiver lá, confirme. Cada cartão mostra a etapa do reporte: <strong>Recebido</strong>, <strong>Confirmado</strong> (3 vizinhos confirmaram), <strong>Verificado</strong> (a Defesa Civil conferiu) e <strong>Resolvido</strong>.</p>
+    <p class="mensagem" id="aviso-confirmacao" role="status" tabindex="-1"></p>
+    <ul class="lista-cartoes" id="lista-recentes"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/reportar.js"></script>
+</body>
+</html>

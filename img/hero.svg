@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#126782"/>
+      <stop offset="1" stop-color="#219EBC"/>
+    </linearGradient>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ECAE6"/>
+      <stop offset="1" stop-color="#219EBC"/>
+    </linearGradient>
+    <clipPath id="cantos"><rect width="560" height="440" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#cantos)">
+    <rect width="560" height="440" fill="url(#ceu)"/>
+    <g stroke="#8ECAE6" stroke-width="2" stroke-linecap="round" opacity=".55">
+      <path d="M60 30l-8 22M120 60l-8 22M200 20l-8 22M260 70l-8 22M340 30l-8 22M420 64l-8 22M500 26l-8 22M90 110l-8 22M170 130l-8 22M300 120l-8 22M470 120l-8 22"/>
+    </g>
+    <path d="M0 210 L40 180 L80 200 L130 150 L180 190 L230 165 L280 200 L280 260 L0 260Z" fill="#023047" opacity=".55"/>
+    <g fill="#023047">
+      <rect x="30" y="200" width="46" height="90" rx="3"/>
+      <rect x="86" y="176" width="54" height="114" rx="3"/>
+      <rect x="150" y="214" width="40" height="76" rx="3"/>
+      <rect x="200" y="190" width="52" height="100" rx="3"/>
+    </g>
+    <g fill="#8ECAE6" opacity=".8">
+      <rect x="40" y="214" width="8" height="8"/><rect x="58" y="214" width="8" height="8"/><rect x="40" y="234" width="8" height="8"/><rect x="58" y="250" width="8" height="8"/>
+      <rect x="98" y="190" width="9" height="9"/><rect x="118" y="190" width="9" height="9"/><rect x="98" y="212" width="9" height="9"/><rect x="118" y="234" width="9" height="9"/><rect x="98" y="256" width="9" height="9"/>
+      <rect x="160" y="228" width="8" height="8"/><rect x="174" y="246" width="8" height="8"/>
+      <rect x="212" y="204" width="9" height="9"/><rect x="230" y="204" width="9" height="9"/><rect x="212" y="226" width="9" height="9"/><rect x="230" y="248" width="9" height="9"/>
+    </g>
+    <path d="M0 278 C70 266 140 290 210 278 S350 266 420 280 S520 290 560 276 V440 H0Z" fill="url(#agua)"/>
+    <path d="M0 300 C70 288 140 312 210 300 S350 288 420 302 S520 312 560 298" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".55"/>
+    <path d="M0 330 C70 318 140 342 210 330 S350 318 420 332 S520 342 560 328" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".35"/>
+    <path d="M0 270 L280 262" stroke="#D62839" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="16" y="258" font-size="13" font-weight="700" fill="#FFFFFF">nível de alerta</text>
+    <g transform="translate(318 70)">
+      <rect width="196" height="330" rx="28" fill="#023047"/>
+      <rect x="10" y="12" width="176" height="306" rx="20" fill="#F4F9FC"/>
+      <rect x="74" y="20" width="48" height="6" rx="3" fill="#023047" opacity=".25"/>
+      <rect x="22" y="40" width="152" height="118" rx="16" fill="#D62839"/>
+      <text x="34" y="63" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">ALERTA · BEIRA-RIO</text>
+      <text x="34" y="90" font-size="16" font-weight="800" fill="#FFFFFF">Prepare a saída</text>
+      <text x="34" y="112" font-size="11" fill="#FFFFFF">Rio subindo. Abrigo</text>
+      <text x="34" y="127" font-size="11" fill="#FFFFFF">mais perto: Escola</text>
+      <text x="34" y="142" font-size="11" fill="#FFFFFF">Municipal do Centro.</text>
+      <rect x="22" y="170" width="152" height="40" rx="12" fill="#52B788"/>
+      <text x="98" y="195" font-size="13" font-weight="700" fill="#023047" text-anchor="middle">Estou seguro</text>
+      <rect x="22" y="220" width="152" height="40" rx="12" fill="#FFFFFF" stroke="#126782" stroke-width="2"/>
+      <text x="98" y="245" font-size="13" font-weight="700" fill="#126782" text-anchor="middle">Preciso de ajuda</text>
+      <text x="98" y="290" font-size="11" fill="#126782" text-anchor="middle">3 vizinhos voluntários</text>
+      <text x="98" y="305" font-size="11" fill="#126782" text-anchor="middle">perto de você</text>
+    </g>
+    <g transform="translate(470 54)">
+      <circle r="26" fill="#52B788"/>
+      <path d="M-10 0l7 7 13-14" fill="none" stroke="#023047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

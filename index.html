@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaAlert · O alerta que chega antes da água</title>
+<meta name="description" content="Prevenção de enchentes e deslizamentos com alertas, abrigos e uma rede de vizinhos para quem não consegue sair de casa sozinho.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html" aria-current="page">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="destaque-inicial">
+  <div class="container">
+    <div>
+      <p class="etiqueta">Prevenção de enchentes e deslizamentos</p>
+      <h1>O alerta que chega <span>antes da água</span>.</h1>
+      <p class="introducao">O AquaAlert junta a previsão do tempo com o que os moradores estão vendo na rua para avisar mais cedo, dizer o que fazer e garantir que ninguém fique para trás, principalmente quem não consegue sair de casa sozinho.</p>
+      <div class="grupo-botoes">
+        <a href="app.html" class="botao botao-claro">Testar o app</a>
+        <a href="reportar.html" class="botao botao-alerta">Reportar um risco</a>
+      </div>
+      <ul class="selos-ods">
+        <li>ODS 11 · Cidades sustentáveis</li>
+        <li>ODS 13 · Ação climática</li>
+        <li>ODS 10 · Menos desigualdade</li>
+        <li>ODS 3 · Saúde e bem-estar</li>
+      </ul>
+    </div>
+    <img class="imagem-destaque" src="img/hero.svg" width="560" height="440" alt="Ilustração de uma cidade às margens de um rio cheio, com a água perto da linha de alerta. Ao lado, um celular mostra o aviso do AquaAlert para o bairro Beira-Rio, com os botões Estou seguro e Preciso de ajuda.">
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-problema">
+  <div class="container">
+    <p class="etiqueta">O problema</p>
+    <h2 id="titulo-problema">Quando a água sobe, cada minuto conta</h2>
+    <p class="introducao">Enchentes e deslizamentos atingem milhões de brasileiros. E quem mais sofre é quem tem menos tempo e menos ajuda para sair de casa.</p>
+    <div class="grade grade-3">
+      <article class="cartao">
+        <span class="numero">2,39 milhões</span>
+        <p>de pessoas foram afetadas pelas enchentes de 2024 no Rio Grande do Sul, em 478 municípios.</p>
+        <p class="fonte">Fonte: Defesa Civil RS, balanço de 08/07/2024.</p>
+      </article>
+      <article class="cartao">
+        <span class="numero">8,27 milhões</span>
+        <p>de pessoas viviam em áreas de risco de enchentes e deslizamentos nos 872 municípios monitorados pelo Cemaden.</p>
+        <p class="fonte">Fonte: IBGE e Cemaden, População em Áreas de Risco no Brasil, 2018.</p>
+      </article>
+      <article class="cartao">
+        <span class="numero">18,6 milhões</span>
+        <p>de pessoas com deficiência vivem no Brasil. Numa saída de emergência, elas precisam de mais tempo e de apoio.</p>
+        <p class="fonte">Fonte: IBGE, PNAD Contínua 2022.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-persona">
+  <div class="container persona">
+    <div class="avatar" aria-hidden="true">L</div>
+    <div>
+      <p class="etiqueta">Para quem fazemos</p>
+      <h2 id="titulo-persona">Dona Lúcia, 72 anos</h2>
+      <p class="citacao">"O celular apitou de madrugada. Eu li que era alerta, mas e agora? Para onde eu vou? Quem me ajuda a descer a escada?"</p>
+      <p>Dona Lúcia mora sozinha perto do rio e usa andador. Ela representa os moradores de áreas de risco, principalmente idosos, pessoas com deficiência, gestantes e famílias com crianças pequenas. Para eles, só receber o aviso não basta.</p>
+      <p class="fonte">Persona criada pelo grupo a partir dos dados acima.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-lacuna">
+  <div class="container">
+    <p class="etiqueta">A lacuna</p>
+    <h2 id="titulo-lacuna">Os alertas de hoje ainda falham</h2>
+    <p class="introducao">O Brasil já tem alertas por SMS (40199) e o Defesa Civil Alerta, que toca nos celulares da região. São avanços importantes, mas ainda deixam buracos.</p>
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h3>O que acontece hoje</h3>
+        <ul class="lista-check lista-falhas">
+          <li><strong>Chega tarde.</strong> Às vezes o aviso dispara quando a chuva já começou e não sobra tempo para se organizar.</li>
+          <li><strong>Não chega a todos.</strong> O SMS depende de cadastro do CEP, e quem está sem sinal ou sem celular fica de fora.</li>
+          <li><strong>Avisa, mas não orienta.</strong> A mensagem diz que há risco, mas não diz para onde ir.</li>
+          <li><strong>Esquece quem não sai sozinho.</strong> Idosos e pessoas com deficiência precisam de ajuda, não só de aviso.</li>
+        </ul>
+      </article>
+      <article class="cartao">
+        <h3>O que o AquaAlert faz</h3>
+        <ul class="lista-check">
+          <li><strong>Avisa mais cedo.</strong> Cruza a previsão do tempo com os reportes dos moradores em tempo real.</li>
+          <li><strong>Usa vários caminhos.</strong> App, SMS, WhatsApp e a rede de vizinhos, ao mesmo tempo.</li>
+          <li><strong>Diz o que fazer.</strong> Passo a passo para cada nível de alerta e o abrigo mais perto.</li>
+          <li><strong>Confere se todos estão bem.</strong> O morador responde "Estou seguro" ou "Preciso de ajuda", e quem não responde recebe atenção.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-funciona">
+  <div class="container">
+    <p class="etiqueta">Como funciona</p>
+    <h2 id="titulo-funciona">Quatro passos entre a chuva e a segurança</h2>
+    <ol class="passos grade grade-4">
+      <li class="cartao">
+        <img src="img/icones/previsao.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Prevê</h3>
+        <p>Junta a chuva prevista, o risco de cada bairro e o que os vizinhos estão reportando.</p>
+      </li>
+      <li class="cartao">
+        <img src="img/icones/aviso.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Avisa</h3>
+        <p>Calcula o nível de alerta do bairro e manda o aviso por mais de um canal.</p>
+      </li>
+      <li class="cartao">
+        <img src="img/icones/orienta.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Orienta</h3>
+        <p>Mostra o que fazer agora e o abrigo mais perto, com os acessíveis primeiro para quem precisa.</p>
+      </li>
+      <li class="cartao">
+        <img src="img/icones/conecta.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Conecta</h3>
+        <p>Liga quem precisa de ajuda a vizinhos voluntários e confirma quem já está seguro.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-lados">
+  <div class="container">
+    <p class="etiqueta">O sistema</p>
+    <h2 id="titulo-lados">Dois lados do mesmo sistema</h2>
+    <div class="grade grade-2">
+      <article class="cartao cartao-lado">
+        <img src="img/icones/aviso.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Para o morador: o app</h3>
+        <p>Alerta com o que fazer, caminho até o abrigo, botão de ajuda e reporte em 3 toques. Grátis.</p>
+        <a href="app.html" class="botao">Testar o app</a>
+      </article>
+      <article class="cartao cartao-lado">
+        <img src="img/icones/painel.svg" alt="" class="icone-cartao" width="48" height="48">
+        <h3>Para a Defesa Civil: o painel</h3>
+        <p>Risco de cada bairro, reportes para verificar, envio do alerta e a lista de quem ainda não respondeu.</p>
+        <a href="painel.html" class="botao botao-contorno">Ver o painel</a>
+      </article>
+    </div>
+    <p class="nota-ano-todo"><strong>Usado o ano todo, não só na enchente.</strong> Bueiro entupido, árvore caída e muro rachado também são reportados no app. Assim ele já está no celular de todo mundo quando a chuva forte chegar, e a prefeitura ganha um mapa de manutenção da cidade.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-chamada">
+  <div class="container">
+    <div class="faixa-chamada">
+      <div>
+        <h2 id="titulo-chamada">Viu um rio subindo ou um barranco cedendo?</h2>
+        <p>Reporte em menos de um minuto. Quem está na rua vê primeiro, e o seu aviso pode dar tempo para um vizinho sair de casa.</p>
+      </div>
+      <div class="grupo-botoes">
+        <a href="reportar.html" class="botao botao-alerta">Reportar agora</a>
+        <a href="app.html" class="botao botao-claro">Testar o app</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+</body>
+</html>

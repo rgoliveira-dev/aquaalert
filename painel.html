@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel da Defesa Civil · AquaAlert</title>
+<meta name="description" content="Painel de gestão do AquaAlert: risco por bairro, verificação de reportes, envio de alertas e respostas dos moradores.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html" aria-current="page">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Painel da Defesa Civil</p>
+    <h1>O outro lado do AquaAlert</h1>
+    <p class="introducao">Esta é a ferramenta que a prefeitura contrata. A equipe vê o risco de cada bairro, confere os reportes dos moradores, envia o alerta e sabe na hora quem está seguro e quem ainda precisa de ajuda.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-situacao">
+  <div class="container">
+    <div class="cartao barra-painel">
+      <div class="campo">
+        <label for="painel-chuva">Chuva prevista para as próximas 24 horas</label>
+        <p class="valor-chuva" id="painel-valor-chuva" aria-live="polite">60 mm</p>
+        <input type="range" id="painel-chuva" min="0" max="150" step="5" value="60">
+        <div class="marcas-chuva" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150 mm</span></div>
+      </div>
+      <button type="button" class="botao botao-alerta" id="alertar-todos">Enviar alerta para todos os bairros em risco</button>
+    </div>
+
+    <h2 id="titulo-situacao" class="titulo-painel">Situação de Rio Sereno</h2>
+    <ul class="indicadores indicadores-painel">
+      <li class="cartao"><span class="numero" id="p-cadastrados">0</span> moradores com o app</li>
+      <li class="cartao"><span class="numero" id="p-bairros-risco">0</span> bairros em Alerta ou Emergência</li>
+      <li class="cartao"><span class="numero" id="p-verificar">0</span> reportes esperando verificação</li>
+      <li class="cartao kpi-seguro"><span class="numero" id="p-seguros">0</span> confirmaram que estão seguros</li>
+      <li class="cartao kpi-ajuda"><span class="numero" id="p-ajuda">0</span> pediram ajuda</li>
+      <li class="cartao kpi-sem-resposta"><span class="numero" id="p-sem-resposta">0</span> ainda sem resposta</li>
+    </ul>
+    <p class="mensagem" id="mensagem-painel" role="status" tabindex="-1"></p>
+
+    <div class="grade layout-painel">
+      <div class="cartao">
+        <h3>Mapa por nível de alerta</h3>
+        <div class="mapa" id="mapa-painel" aria-hidden="true"></div>
+        <ul class="legenda-mapa">
+          <li><span class="amostra nivel-normal-mapa"></span> Normal</li>
+          <li><span class="amostra nivel-atencao-mapa"></span> Atenção</li>
+          <li><span class="amostra nivel-alerta-mapa"></span> Alerta</li>
+          <li><span class="amostra nivel-emergencia-mapa"></span> Emergência</li>
+          <li><span class="amostra amostra-rio"></span> Rio</li>
+        </ul>
+        <p class="ajuda">O mapa muda quando a chuva muda e quando a equipe verifica ou descarta um reporte.</p>
+      </div>
+
+      <div class="cartao">
+        <h3>Bairros</h3>
+        <div class="tabela-rolagem">
+          <table class="tabela-painel">
+            <caption class="so-leitor">Nível de alerta e respostas dos moradores por bairro</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bairro</th>
+                <th scope="col">Nível</th>
+                <th scope="col">Respostas ao alerta</th>
+                <th scope="col">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-bairros"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-label="Reportes e pessoas que precisam de ajuda">
+  <div class="container grade grade-2">
+    <div>
+      <h2>Reportes para verificar</h2>
+      <p>Mais graves e mais confirmados primeiro. Um reporte verificado pesa no nível do bairro. Um descartado sai da conta.</p>
+      <section class="lista-rolagem" tabindex="0" aria-label="Fila de reportes">
+        <ul class="lista-cartoes" id="fila-reportes"></ul>
+      </section>
+      <p class="detalhe" id="resumo-fila"></p>
+    </div>
+    <div>
+      <h2>Precisam de ajuda e não responderam</h2>
+      <p>Depois do alerta, quem tem dificuldade para sair de casa e não respondeu aparece aqui. Primeiro avisamos o voluntário mais perto.</p>
+      <section class="lista-rolagem" tabindex="0" aria-label="Moradores que precisam de ajuda">
+        <ul class="lista-cartoes" id="lista-prioritarios"></ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-abrigos-painel">
+  <div class="container">
+    <h2 id="titulo-abrigos-painel">Abrigos</h2>
+    <p class="introducao">Abrigos em área de risco fecham automaticamente quando o bairro chega em Alerta ou Emergência, e somem das rotas do app.</p>
+    <ul class="grade grade-3 lista-abrigos-painel" id="abrigos-painel"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>

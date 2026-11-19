@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulação · AquaAlert</title>
+<meta name="description" content="Simule o nível de alerta de um bairro a partir da chuva prevista, do risco da área e dos reportes dos moradores.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html" aria-current="page">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Simulação</p>
+    <h1>Meu bairro em alerta</h1>
+    <p class="introducao">Escolha um bairro de Rio Sereno, a cidade fictícia do nosso protótipo, e mude a chuva prevista. O AquaAlert calcula o nível de alerta juntando a previsão, o risco do bairro e os reportes dos moradores.</p>
+  </div>
+</section>
+
+<section class="secao" aria-label="Simulação do alerta">
+  <div class="container simulador">
+    <div class="cartao">
+      <h2>Seus dados</h2>
+      <div class="campo">
+        <label for="bairro">Bairro onde você está</label>
+        <select id="bairro"></select>
+      </div>
+      <div class="campo">
+        <label for="chuva">Chuva prevista para as próximas 24 horas</label>
+        <p class="valor-chuva" id="valor-chuva" aria-live="polite">45 mm</p>
+        <input type="range" id="chuva" min="0" max="150" step="5" value="45" aria-describedby="ajuda-chuva">
+        <div class="marcas-chuva" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150 mm</span></div>
+        <p class="ajuda" id="ajuda-chuva">Acima de 50 mm em um dia já é chuva forte para a maioria das cidades.</p>
+      </div>
+      <div class="campo">
+        <label class="caixa-check">
+          <input type="checkbox" id="precisa-ajuda">
+          <span>Preciso de ajuda para sair de casa (idoso, pessoa com deficiência, gestante ou com criança pequena)</span>
+        </label>
+      </div>
+      <h3>Mapa de Rio Sereno</h3>
+      <div class="mapa" id="mapa-solucao"></div>
+      <ul class="legenda-mapa">
+        <li><span class="amostra risco-3"></span> Risco alto</li>
+        <li><span class="amostra risco-2"></span> Risco médio</li>
+        <li><span class="amostra risco-1"></span> Risco baixo</li>
+        <li><span class="amostra amostra-rio"></span> Rio</li>
+      </ul>
+      <p class="ajuda">O bairro escolhido aparece com contorno. Os ícones mostram abrigos e reportes dos moradores.</p>
+    </div>
+
+    <div class="grade">
+      <div id="resultado-nivel" class="cartao-nivel" aria-live="polite">
+        <p class="rotulo">Nível de alerta</p>
+        <h2 id="nivel-nome">Normal</h2>
+        <p id="nivel-resumo"></p>
+        <ul class="motivos" id="motivos"></ul>
+      </div>
+
+      <div class="grupo-botoes">
+        <button type="button" class="botao botao-seguro" id="estou-seguro">Estou seguro</button>
+        <a href="reportar.html" class="botao botao-contorno">Reportar algo no bairro</a>
+      </div>
+      <p id="mensagem-confirmacao" class="mensagem" role="status"></p>
+
+      <div id="painel-ajuda" class="cartao painel-ajuda escondido">
+        <h3>Rede de apoio</h3>
+        <p id="texto-voluntarios"></p>
+        <button type="button" class="botao" id="pedir-ajuda">Pedir ajuda a um voluntário</button>
+      </div>
+
+      <article class="cartao">
+        <h3>O que fazer agora</h3>
+        <ul class="lista-acoes" id="lista-acoes"></ul>
+      </article>
+
+      <article class="cartao">
+        <h3>Abrigos indicados</h3>
+        <p class="ajuda">Em Alerta ou Emergência, abrigos que ficam em área de risco não aparecem.</p>
+        <ul class="lista-cartoes" id="lista-abrigos"></ul>
+      </article>
+
+      <article class="cartao">
+        <h3>O que os moradores estão vendo</h3>
+        <ul class="lista-simples" id="lista-reportes-bairro"></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-regra">
+  <div class="container">
+    <p class="etiqueta">Transparência</p>
+    <h2 id="titulo-regra">Como o nível é calculado</h2>
+    <p class="introducao">A regra é simples e aberta, para qualquer morador entender por que o alerta mudou.</p>
+    <div class="grade grade-3">
+      <article class="cartao">
+        <h3>Chuva prevista</h3>
+        <p>De 20 a 49 mm soma 1 ponto. De 50 a 79 mm, 2 pontos. A partir de 80 mm, 3 pontos.</p>
+      </article>
+      <article class="cartao">
+        <h3>Risco do bairro</h3>
+        <p>Quando há chuva prevista, bairro de risco médio soma 1 ponto e de risco alto soma 2.</p>
+      </article>
+      <article class="cartao">
+        <h3>Reportes dos moradores</h3>
+        <p>Cada reporte de risco confirmado por 3 vizinhos ou verificado pela Defesa Civil soma 1 ponto, até 2 pontos.</p>
+      </article>
+    </div>
+    <p class="nota-regra">Total de 0 ou 1 ponto: <strong>Normal</strong>. 2 ou 3: <strong>Atenção</strong>. 4 ou 5: <strong>Alerta</strong>. 6 ou mais: <strong>Emergência</strong>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/simulacao.js"></script>
+</body>
+</html>

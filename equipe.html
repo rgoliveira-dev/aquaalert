@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipe · AquaAlert</title>
+<meta name="description" content="Integrantes, tecnologias e fontes do projeto AquaAlert.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra-acessibilidade">
+  <div class="container">
+    <p>Emergência: <strong>199</strong> Defesa Civil · <strong>193</strong> Bombeiros</p>
+    <div class="controles-acessibilidade" role="group" aria-label="Opções de acessibilidade">
+      <button type="button" id="fonte-menor" aria-label="Diminuir o tamanho do texto">A-</button>
+      <button type="button" id="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
+      <button type="button" id="alto-contraste" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho">
+  <div class="container">
+    <a href="index.html" class="marca">
+      <img src="img/logo.svg" alt="" width="42" height="42">
+      <span class="marca-nome">Aqua<span>Alert</span></span>
+    </a>
+    <button type="button" id="botao-menu" class="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu-principal" class="menu" aria-label="Menu principal">
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html" aria-current="page">Equipe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="topo-pagina">
+  <div class="container">
+    <p class="etiqueta">Equipe</p>
+    <h1>Quem está construindo o AquaAlert</h1>
+    <p class="introducao">Somos alunos do 1º ano de Engenharia de Software da FIAP. Este protótipo foi feito para a Global Solution 2026.</p>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-integrantes">
+  <div class="container">
+    <h2 id="titulo-integrantes">Integrantes</h2>
+    <ul class="grade grade-3 lista-equipe">
+      <li class="cartao integrante">
+        <span class="avatar" aria-hidden="true">DA</span>
+        <div><h3>Daniel Amaral</h3><p>Páginas, formulários e reporte de risco</p></div>
+      </li>
+      <li class="cartao integrante">
+        <span class="avatar" aria-hidden="true">LA</span>
+        <div><h3>Lorenzo Ribeiro Almeida</h3><p>Simulação e painel da Defesa Civil</p></div>
+      </li>
+      <li class="cartao integrante">
+        <span class="avatar" aria-hidden="true">RA</span>
+        <div><h3>Rafaela Bello Amicucci</h3><p>Dona do produto e pesquisa com moradores</p></div>
+      </li>
+      <li class="cartao integrante">
+        <span class="avatar" aria-hidden="true">RO</span>
+        <div><h3>Rodrigo Guimarães Oliveira</h3><p>Líder técnico, simulador do app e integração</p></div>
+      </li>
+      <li class="cartao integrante">
+        <span class="avatar" aria-hidden="true">TC</span>
+        <div><h3>Tommaso Valverde Carvalho</h3><p>Acessibilidade, design e vídeo pitch</p></div>
+      </li>
+    </ul>
+    <div class="cartao cartao-pitch">
+      <img src="img/icones/video.svg" alt="" class="icone-cartao" width="48" height="48">
+      <div>
+        <h2 id="titulo-pitch">Vídeo pitch</h2>
+        <p>Em até 3 minutos, mostramos o problema e o AquaAlert funcionando: o alerta da Dona Lúcia, o pedido de ajuda e o painel da Defesa Civil.</p>
+        <p class="detalhe" id="pitch-em-breve">O vídeo entra aqui em breve.</p>
+        <a class="botao escondido" id="botao-pitch" href="equipe.html" target="_blank" rel="noopener">Assista ao pitch <span class="so-leitor">(abre em nova aba)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-clara" aria-labelledby="titulo-tecnologias">
+  <div class="container">
+    <div class="grade grade-2">
+      <article class="cartao">
+        <h2 id="titulo-tecnologias">Tecnologias</h2>
+        <ul class="lista-check">
+          <li><strong>HTML5 semântico</strong>, com textos alternativos e rótulos em todos os campos.</li>
+          <li><strong>CSS3</strong> com variáveis, Flexbox, Grid e media queries para celular e computador.</li>
+          <li><strong>JavaScript</strong> com arrays de objetos, funções, eventos e mudanças na página pelo DOM.</li>
+          <li>Sem frameworks e sem bibliotecas.</li>
+        </ul>
+      </article>
+      <article class="cartao">
+        <h2>Como trabalhamos</h2>
+        <ul class="lista-check">
+          <li>Reunião em 13/11 para definir o tema, o nome, a paleta e as funções.</li>
+          <li>Combinados e prazos no grupo do WhatsApp.</li>
+          <li>Pesquisa com moradores no Google Forms antes de fechar o projeto.</li>
+          <li>Testes no celular, no computador e só com o teclado.</li>
+          <li>Código no GitHub e site publicado no GitHub Pages.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-fontes">
+  <div class="container">
+    <h2 id="titulo-fontes">Fontes</h2>
+    <ul class="lista-simples">
+      <li>Defesa Civil do Rio Grande do Sul. Balanço das enchentes no RS, 08/07/2024.</li>
+      <li>IBGE e Cemaden. População em Áreas de Risco no Brasil. Rio de Janeiro: IBGE, 2018.</li>
+      <li>IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua: Pessoas com Deficiência, 2022.</li>
+      <li>Agência Gov. Um ano do Defesa Civil Alerta, 08/08/2025.</li>
+      <li>ONU Brasil. Objetivos de Desenvolvimento Sustentável 3, 10, 11 e 13.</li>
+      <li>Brasil. Lei Complementar nº 182, de 1º de junho de 2021 (Marco Legal das Startups), capítulo VI: Contrato Público para Solução Inovadora.</li>
+      <li>Grupo CoreForge. Pesquisa com moradores no Google Forms, 17 a 19/11/2026, 8 respostas.</li>
+      <li>Paleta de cores criada no Coolors (coolors.co).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <a href="index.html" class="marca">
+        <img src="img/logo.svg" alt="" width="42" height="42">
+        <span class="marca-nome">Aqua<span>Alert</span></span>
+      </a>
+      <p>O alerta que chega antes da água. Prevenção de enchentes e deslizamentos com a ajuda de quem vive no bairro.</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <h2>Navegação</h2>
+      <ul>
+<li><a href="index.html">Início</a></li>
+<li><a href="solucao.html">Simulação</a></li>
+<li><a href="app.html">Testar o app</a></li>
+<li><a href="reportar.html">Reportar</a></li>
+<li><a href="painel.html">Painel</a></li>
+<li><a href="impacto.html">Impacto</a></li>
+<li><a href="equipe.html">Equipe</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Em caso de emergência</h2>
+      <ul>
+        <li class="emergencia-rodape"><strong>199</strong> Defesa Civil</li>
+        <li class="emergencia-rodape"><strong>193</strong> Corpo de Bombeiros</li>
+        <li class="emergencia-rodape"><strong>192</strong> SAMU</li>
+        <li>Alertas por SMS: envie seu CEP para 40199</li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="ano">2026</span> AquaAlert · Protótipo da Global Solution FIAP. A cidade de Rio Sereno e os dados das simulações são fictícios.</p>
+  </div>
+</footer>
+
+<script src="js/dados.js"></script>
+<script src="js/funcoes.js"></script>
+<script src="js/comum.js"></script>
+</body>
+</html>
