@@ -12,5 +12,5 @@ Rodrigo Guimarães Oliveira - RM574300
 Tommaso Valverde Carvalho - RM574922
 
 Vídeo pitch: https://www.youtube.com/watch?v=-1qhXfkg5fI
-Site publicado: https://truebrick.github.io/aquaalert/
-Repositório: https://github.com/TrueBrick/aquaalert
+Site publicado: https://rgoliveira-dev.github.io/aquaalert/
+Repositório: https://github.com/rgoliveira-dev/aquaalert

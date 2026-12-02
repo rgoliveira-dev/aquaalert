@@ -4,9 +4,9 @@
 
 Protótipo de site do grupo **CoreForge** para a Global Solution 2026 da FIAP (Engenharia de Software, 1º ano, turma 1ESOR).
 
-- **Site publicado:** https://truebrick.github.io/aquaalert/
+- **Site publicado:** https://rgoliveira-dev.github.io/aquaalert/
 - **Vídeo pitch:** https://www.youtube.com/watch?v=-1qhXfkg5fI
-- **Repositório:** https://github.com/TrueBrick/aquaalert
+- **Repositório:** https://github.com/rgoliveira-dev/aquaalert
 
 ## O problema
 
@@ -52,7 +52,7 @@ Como os bueiros, árvores e muros também são reportados, o app é usado o ano 
 1. Baixe ou clone este repositório.
 2. Abra o arquivo `index.html` no navegador (Chrome, Edge ou Firefox).
 
-Não precisa instalar nada nem rodar servidor. Ou acesse direto o site publicado: https://truebrick.github.io/aquaalert/
+Não precisa instalar nada nem rodar servidor. Ou acesse direto o site publicado: https://rgoliveira-dev.github.io/aquaalert/
 
 ## Tecnologias
 
